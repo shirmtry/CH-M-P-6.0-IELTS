@@ -37,6 +37,13 @@ tr:nth-child(even) td{background:#fbfcfd}
 .words span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px}
 .words span b{color:var(--accent);font-weight:600}
 .words span i{color:var(--muted);font-style:normal;font-size:11.5px}
+.qtype{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 14px}
+.qtype h3{margin:0 0 2px;color:var(--accent2);font-size:1.02rem}
+.qtype ol{margin:8px 0;padding-left:20px}
+.qtype li{margin:5px 0}
+.ok,.trap{margin:8px 0 0;font-size:.92rem;padding:8px 12px;border-radius:8px}
+.ok{background:#eefaf3;border-left:3px solid #0e8f74}
+.trap{background:#fff7ed;border-left:3px solid #d97706}
 footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px;color:var(--muted);font-size:.82rem}
 </style>
 </head>
@@ -46,7 +53,9 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px;color:v
   <p>Cách làm từng dạng câu · từ vựng paraphrase để tìm đáp án nhanh · bẫy chính tả</p>
   <nav class="books">
   <a href="../index.html">Tất cả sách</a>
-  <a href="index.html" class="cur">Công thức 6.0</a>
+  <a href="index.html" class="cur">🧮 Công thức 6.0</a>
+  <a href="writing.html">✍️ Writing</a>
+  <a href="tu-vung-writing.html">📚 Từ vựng Writing</a>
   <a href="../cam-10.html">Cam 10</a><a href="../cam-11.html">Cam 11</a><a href="../cam-12.html">Cam 12</a><a href="../cam-13.html">Cam 13</a><a href="../cam-14.html">Cam 14</a><a href="../cam-15.html">Cam 15</a><a href="../cam-16.html">Cam 16</a><a href="../cam-17.html">Cam 17</a><a href="../cam-18.html">Cam 18</a><a href="../cam-19.html">Cam 19</a><a href="../cam-20.html">Cam 20</a>
 </nav>
 </div></header>
@@ -73,18 +82,78 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px;color:v
 </ol>
 <div class="tip"><strong>Ngân sách thời gian Reading:</strong> Passage 1 – 15 phút, Passage 2 – 20 phút, Passage 3 – 20 phút, 5 phút chuyển đáp án. Câu nào quá 90 giây → đánh dấu, đi tiếp, quay lại sau. 6.0 không cần làm hết, cần đúng 23 câu.</div>
 
-<h2>3. Từng dạng câu — dấu hiệu &amp; cách xử lý nhanh</h2>
-<table>
-  <tr><th style="width:34%">Dạng</th><th>Cách tìm nhanh</th></tr>
-  <tr><td><strong>True / False / Not Given</strong><br><span class="note">Câu khẳng định về thông tin trong bài</span></td><td>TRUE = bài nói cùng ý; FALSE = bài nói NGƯỢC lại; NOT GIVEN = bài không nhắc tới. Không suy luận, không dùng kiến thức ngoài. Gặp 'all / only / always / never' → nghi FALSE.</td></tr>
-<tr><td><strong>Yes / No / Not Given</strong><br><span class="note">Câu về QUAN ĐIỂM của tác giả</span></td><td>Giống T/F/NG nhưng phải tìm ý kiến/đánh giá (I argue, it is clear that…), không phải dữ kiện.</td></tr>
-<tr><td><strong>Matching Headings</strong><br><span class="note">Chọn tiêu đề cho đoạn</span></td><td>Đọc câu đầu + câu cuối mỗi đoạn (2 câu này chứa 80% ý chính), rồi tìm heading diễn đạt ý đó. Làm heading dễ trước, loại dần.</td></tr>
-<tr><td><strong>Matching Information / Features</strong><br><span class="note">Tìm đoạn chứa thông tin X</span></td><td>Dạng này KHÔNG theo thứ tự — làm sau cùng. Mỗi câu chọn 1 mỏ neo riêng (số liệu, tên, năm) để scan nhanh.</td></tr>
-<tr><td><strong>Multiple Choice</strong><br><span class="note">A/B/C/D</span></td><td>Đọc câu hỏi trước, gạch 3 điểm khác nhau giữa các phương án. Đáp án đúng thường paraphrase; phương án lặp lại nguyên từ trong bài là bẫy.</td></tr>
-<tr><td><strong>Sentence / Note / Table / Summary Completion</strong><br><span class="note">Điền từ vào chỗ trống</span></td><td>Xác định loại từ + giới hạn từ (NO MORE THAN TWO WORDS). Đáp án là từ NGUYÊN VĂN trong bài, không chia lại, không đổi số nhiều.</td></tr>
-<tr><td><strong>Map / Plan / Diagram Labelling (Listening)</strong><br><span class="note">Chỉ vị trí trên bản đồ</span></td><td>Trước khi nghe: xác định hướng (north/left/opposite/next to…) và tên các địa điểm đã cho. Nghe theo cụm 'go past / turn left / at the end of'.</td></tr>
-<tr><td><strong>Form Completion (Listening Part 1)</strong><br><span class="note">Điền vào form</span></td><td>Chỗ trống thường là tên (đánh vần), số điện thoại, ngày, giá. Nghe thấy tên → viết ngay chữ cái đầu, đánh vần xong mới điền.</td></tr>
-</table>
+<h2>3. Từng dạng câu — hướng giải từng bước</h2>
+<p>Mỗi dạng gồm: <strong>dấu hiệu nhận biết</strong> → <strong>các bước giải</strong> → <strong>tiêu chí “giải xong”</strong> → <strong>bẫy hay mất điểm</strong>. Làm đúng 4 bước của dạng là câu đó OK.</p>
+<div class="qtype">
+  <h3>True / False / Not Given (Reading)</h3>
+  <p class="note">Dấu hiệu nhận biết: Câu khẳng định về THÔNG TIN trong bài</p>
+  <ol><li>Gạch 3 thành phần của câu hỏi: chủ ngữ – động từ – tân ngữ. Khoanh 1 từ khoá riêng không thể paraphrase (số, năm, tên, thuật ngữ).</li><li>Scan từ khoá đó trong bài — nó chỉ nằm ở 1 đoạn, đừng đọc cả bài.</li><li>Đọc câu chứa từ khoá + 1 câu trước + 1 câu sau. Viết lại ý của bài bằng 3–4 từ của chính bạn.</li><li>So ý bài với ý câu hỏi: CÙNG ý → TRUE; NGƯỢC ý → FALSE; bài KHÔNG nói tới → NOT GIVEN.</li><li>Nếu phải suy luận 2 bước mới ra đáp án → gần như chắc chắn là NOT GIVEN.</li></ol>
+  <p class="ok">✅ Giải xong khi: Chỉ ra được đúng 1 câu trong bài làm bằng chứng cho TRUE/FALSE. Không chỉ ra được câu nào → NOT GIVEN.</p>
+  <p class="trap">⚠ Bẫy: Câu hỏi có all / only / always / never / every mà bài không có → FALSE. Bài nói cùng chủ đề nhưng khác đối tượng hoặc khác thời gian → NOT GIVEN. Tuyệt đối không dùng kiến thức ngoài bài.</p>
+</div>
+<div class="qtype">
+  <h3>Yes / No / Not Given (Reading)</h3>
+  <p class="note">Dấu hiệu nhận biết: Câu hỏi về QUAN ĐIỂM / Ý KIẾN của tác giả</p>
+  <ol><li>Xác định câu hỏi đang nói về ý kiến, không phải dữ kiện: tìm các từ như argue, claim, believe, should, it is clear that.</li><li>Tìm đoạn có từ khoá của câu hỏi, rồi tìm câu thể hiện thái độ của tác giả trong đoạn đó.</li><li>So thái độ: tác giả đồng ý → YES; phản đối → NO; không nêu thái độ → NOT GIVEN.</li><li>Cẩn thận với từ của người khác được tác giả trích dẫn: ý đó không phải ý tác giả.</li></ol>
+  <p class="ok">✅ Giải xong khi: Chỉ ra được câu thể hiện thái độ của tác giả (không phải câu nêu dữ kiện).</p>
+  <p class="trap">⚠ Bẫy: Bài nêu sự thật nhưng tác giả không bình luận → NOT GIVEN. Câu trích dẫn của chuyên gia không đồng nghĩa tác giả đồng ý.</p>
+</div>
+<div class="qtype">
+  <h3>Matching Headings (Reading)</h3>
+  <p class="note">Dấu hiệu nhận biết: Chọn tiêu đề cho từng đoạn</p>
+  <ol><li>Đọc danh sách headings trước, gạch từ khoá của mỗi heading (1–2 từ).</li><li>Với mỗi đoạn: đọc câu ĐẦU + câu CUỐI + câu đầu của đoạn sau (chỗ này chứa ý chính).</li><li>Tự viết 3–4 từ tóm ý đoạn bằng tiếng Việt/Anh của bạn, rồi tìm heading gần nghĩa nhất.</li><li>Làm trước những đoạn dễ (có từ khoá rõ), loại dần heading đã dùng — số heading luôn nhiều hơn số đoạn.</li><li>Đoạn nào còn 2 heading: chọn cái bao trùm cả đoạn, không chọn cái chỉ đúng 1 chi tiết.</li></ol>
+  <p class="ok">✅ Giải xong khi: Heading bạn chọn diễn đạt được ý của cả đoạn, không phải chỉ 1 câu trong đoạn.</p>
+  <p class="trap">⚠ Bẫy: Heading nhắc lại y nguyên một từ trong đoạn thường là bẫy. Heading quá hẹp (chỉ nói 1 ví dụ) cũng là bẫy.</p>
+</div>
+<div class="qtype">
+  <h3>Matching Information / Features / Names (Reading)</h3>
+  <p class="note">Dấu hiệu nhận biết: Tìm đoạn chứa thông tin X, hoặc ghép tên người với phát biểu</p>
+  <ol><li>Dạng này KHÔNG theo thứ tự câu hỏi → để làm SAU CÙNG, sau khi đã quen bài.</li><li>Mỗi câu chọn 1 mỏ neo riêng: số liệu, năm, tên riêng, thuật ngữ — mỏ neo càng lạ càng dễ scan.</li><li>Scan mỏ neo trong toàn bài (dùng ngón tay/chuột kéo theo dòng), đánh dấu đoạn tìm được.</li><li>Đọc câu quanh mỏ neo để xác nhận đúng ý câu hỏi, không chỉ đúng từ khoá.</li><li>Với dạng ghép tên: gạch tên trong bài trước, mỗi tên thường xuất hiện 1–3 lần.</li></ol>
+  <p class="ok">✅ Giải xong khi: Mỗi đáp án truy được về 1 đoạn cụ thể và câu chứng minh nằm trong đoạn đó.</p>
+  <p class="trap">⚠ Bẫy: Một đoạn có thể dùng cho 2 câu — đừng loại đoạn chỉ vì đã dùng. Đề có thể cho dùng lại đáp án (NB You may use any letter more than once).</p>
+</div>
+<div class="qtype">
+  <h3>Multiple Choice (Reading)</h3>
+  <p class="note">Dấu hiệu nhận biết: Chọn A/B/C/D, thường hỏi ý chính hoặc chi tiết</p>
+  <ol><li>Đọc CÂU HỎI trước, chưa đọc phương án; xác định câu hỏi hỏi cái gì (lý do? ý chính? chi tiết?).</li><li>Đọc 4 phương án, gạch đúng 1 điểm KHÁC nhau giữa chúng (đây là chỗ đề sẽ đánh lừa).</li><li>Tìm đoạn chứa nội dung câu hỏi, đọc cả câu và câu tiếp theo.</li><li>Loại phương án sai vì: (a) đúng nhưng không được bài nêu, (b) đúng một nửa, (c) quá tuyệt đối (all/only/never).</li></ol>
+  <p class="ok">✅ Giải xong khi: Phương án bạn chọn paraphrase được trong bài, và 3 phương án kia bị loại vì lý do rõ ràng.</p>
+  <p class="trap">⚠ Bẫy: Phương án lặp lại y nguyên từ trong bài là bẫy. Phương án đúng thường dùng từ đồng nghĩa.</p>
+</div>
+<div class="qtype">
+  <h3>Sentence / Note / Table / Summary Completion (Reading)</h3>
+  <p class="note">Dấu hiệu nhận biết: Điền từ vào chỗ trống, có giới hạn từ</p>
+  <ol><li>Đọc kỹ giới hạn từ: NO MORE THAN TWO WORDS (AND/OR A NUMBER) — viết quá là 0 điểm.</li><li>Đọc câu chứa chỗ trống, xác định chỗ trống cần loại từ gì (danh từ? số? động từ? tính từ?).</li><li>Dùng từ đứng trước/sau chỗ trống + từ khoá của cả câu để scan đúng đoạn.</li><li>Chép NGUYÊN VĂN từ trong bài — không chia lại động từ, không đổi số nhiều, không thêm mạo từ.</li><li>Đọc lại cả câu sau khi điền: có đúng ngữ pháp và đúng nghĩa không.</li></ol>
+  <p class="ok">✅ Giải xong khi: Câu sau khi điền đúng ngữ pháp, đúng nghĩa, và từ lấy nguyên văn từ bài.</p>
+  <p class="trap">⚠ Bẫy: Tự nghĩ ra từ đồng nghĩa (bài ghi 'costly', bạn điền 'expensive') → sai. Đổi dạng từ (bài 'produce', bạn điền 'production') → sai.</p>
+</div>
+<div class="qtype">
+  <h3>Form / Note / Table Completion (Listening Part 1–2)</h3>
+  <p class="note">Dấu hiệu nhận biết: Điền vào form/ghi chú, thường là tên, số, ngày, giá</p>
+  <ol><li>Trước khi nghe: đọc hết form, xác định mỗi chỗ trống cần gì (tên? số điện thoại? giá? ngày?).</li><li>Đoán trước: giá thì phải có £/$; ngày thì có tháng; tên thì sẽ được đánh vần.</li><li>Trong lúc nghe: viết ngay chữ cái đầu của tên, đánh vần xong mới viết đủ.</li><li>Nghe thấy 2 con số → lấy con số ĐÚNG sau khi người nói sửa (sorry, I mean / actually).</li><li>Sau khi nghe: kiểm tra giới hạn từ và chính tả từng chỗ trống.</li></ol>
+  <p class="ok">✅ Giải xong khi: Mỗi chỗ trống có 1 từ/cụm từ đúng chính tả, đúng số nhiều, đúng giới hạn từ.</p>
+  <p class="trap">⚠ Bẫy: Bẫy 'miễn phí hay tính phí', 'giá gốc hay giá giảm'. Đánh vần sai 1 chữ cái là mất điểm cả câu.</p>
+</div>
+<div class="qtype">
+  <h3>Multiple Choice (Listening)</h3>
+  <p class="note">Dấu hiệu nhận biết: Chọn A/B/C, thường ở Part 2–3</p>
+  <ol><li>Trước khi nghe: đọc câu hỏi + 3 phương án, gạch điểm khác nhau giữa chúng.</li><li>Nghe và bám theo câu hỏi: người nói sẽ nhắc lần lượt các phương án rồi LOẠI bớt.</li><li>Chỉ chốt đáp án khi nghe được câu khẳng định cuối cùng (but / actually / in the end).</li><li>Nếu lỡ mất 1 câu: bỏ luôn, đánh dấu, tập trung câu tiếp — nghe liền mạch quan trọng hơn.</li></ol>
+  <p class="ok">✅ Giải xong khi: Đáp án bạn chọn là điều người nói KHẲNG ĐỊNH, không phải điều bị phủ định giữa chừng.</p>
+  <p class="trap">⚠ Bẫy: Phương án được nhắc đến đầu tiên gần như luôn sai (đó là ý bị bác bỏ). Từ 'but/however' đổi đáp án.</p>
+</div>
+<div class="qtype">
+  <h3>Map / Plan / Diagram Labelling (Listening Part 2)</h3>
+  <p class="note">Dấu hiệu nhận biết: Chỉ vị trí trên bản đồ</p>
+  <ol><li>Trước khi nghe: xác định hướng trên hình (north ở trên? entrance ở đâu?), đọc tên các địa điểm đã in sẵn.</li><li>Xác định vị trí xuất phát của người nói (you are here / entrance / main gate).</li><li>Bám theo cụm chỉ đường: go past, turn left, at the end of, opposite, next to, behind, on your right.</li><li>Điền xong đọc lại: chỗ đó có đúng là 'bên trái lối vào' như bạn nghe không.</li></ol>
+  <p class="ok">✅ Giải xong khi: Vị trí bạn điền khớp với 1 cụm chỉ đường cụ thể trong bài nghe.</p>
+  <p class="trap">⚠ Bẫy: left/right phụ thuộc hướng người nói đang đứng. 'Opposite' khác 'next to'; 'at the end of' khác 'on the corner'.</p>
+</div>
+<div class="qtype">
+  <h3>Matching (Listening Part 3–4)</h3>
+  <p class="note">Dấu hiệu nhận biết: Ghép ý/người với phương án A–G</p>
+  <ol><li>Trước khi nghe: đọc phương án, gạch từ khoá; đoán chủ đề từng nhóm.</li><li>Nghe theo thứ tự câu hỏi (dạng này thường theo thứ tự) — mỗi câu ứng với 1 lượt nói.</li><li>Chú ý người nói đổi ý: 'I thought A, but actually B' → đáp án là B.</li><li>Phương án không dùng hết là bình thường — đừng cố dùng cho đủ.</li></ol>
+  <p class="ok">✅ Giải xong khi: Mỗi đáp án gắn với 1 câu khẳng định rõ ràng của người nói.</p>
+  <p class="trap">⚠ Bẫy: Nhiều phương án nghe rất giống nhau (cùng chủ đề) — phải phân biệt bằng động từ/thái độ, không bằng danh từ.</p>
+</div>
 
 <h2>4. Bảng paraphrase phải thuộc (từ trong bài ↔ từ trong câu hỏi)</h2>
 <p>Đề không bao giờ dùng lại đúng từ. Nhìn thấy cột trái trong bài thì trong câu hỏi sẽ là cột phải — và ngược lại.</p>
@@ -195,6 +264,10 @@ footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px;color:v
 </ul>
 
 <div class="tip"><strong>Cách dùng trang này:</strong> làm 1 test trong <a href="../index.html">bộ đáp án Cam 10–20</a> → chấm → mở lại mục 3 và mục 4 cho đúng dạng câu mình vừa sai. Sửa theo dạng câu hiệu quả hơn làm thêm 10 đề.</div>
+
+<h2>Trang liên quan</h2>
+<p>✍️ <a href="writing.html">Công thức chém đẹp Writing</a> — công thức từng đoạn, từng dạng đề Task 1 &amp; Task 2.<br>
+📚 <a href="tu-vung-writing.html">Từ vựng Writing</a> — linking words, trend language, collocation theo chủ đề (file riêng, không nằm trong trang công thức).</p>
 
 <footer>
   Trang phương pháp, không chứa đề hay đáp án. Đáp án tra tại <a href="../index.html">mục lục Cam 10–20</a>.<br>

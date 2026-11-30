@@ -62,25 +62,133 @@ const STEPS: [string, string][] = [
   ["5. So khớp ý, không so khớp từ", "Đáp án gần như luôn diễn đạt lại (paraphrase). Thấy y nguyên từ trong câu hỏi → thường là bẫy."],
 ];
 
-const TYPES: [string, string, string][] = [
-  ["True / False / Not Given", "Câu khẳng định về thông tin trong bài",
-   "TRUE = bài nói cùng ý; FALSE = bài nói NGƯỢC lại; NOT GIVEN = bài không nhắc tới. Không suy luận, không dùng kiến thức ngoài. Gặp 'all / only / always / never' → nghi FALSE."],
-  ["Yes / No / Not Given", "Câu về QUAN ĐIỂM của tác giả",
-   "Giống T/F/NG nhưng phải tìm ý kiến/đánh giá (I argue, it is clear that…), không phải dữ kiện."],
-  ["Matching Headings", "Chọn tiêu đề cho đoạn",
-   "Đọc câu đầu + câu cuối mỗi đoạn (2 câu này chứa 80% ý chính), rồi tìm heading diễn đạt ý đó. Làm heading dễ trước, loại dần."],
-  ["Matching Information / Features", "Tìm đoạn chứa thông tin X",
-   "Dạng này KHÔNG theo thứ tự — làm sau cùng. Mỗi câu chọn 1 mỏ neo riêng (số liệu, tên, năm) để scan nhanh."],
-  ["Multiple Choice", "A/B/C/D",
-   "Đọc câu hỏi trước, gạch 3 điểm khác nhau giữa các phương án. Đáp án đúng thường paraphrase; phương án lặp lại nguyên từ trong bài là bẫy."],
-  ["Sentence / Note / Table / Summary Completion", "Điền từ vào chỗ trống",
-   "Xác định loại từ + giới hạn từ (NO MORE THAN TWO WORDS). Đáp án là từ NGUYÊN VĂN trong bài, không chia lại, không đổi số nhiều."],
-  ["Map / Plan / Diagram Labelling (Listening)", "Chỉ vị trí trên bản đồ",
-   "Trước khi nghe: xác định hướng (north/left/opposite/next to…) và tên các địa điểm đã cho. Nghe theo cụm 'go past / turn left / at the end of'."],
-  ["Form Completion (Listening Part 1)", "Điền vào form",
-   "Chỗ trống thường là tên (đánh vần), số điện thoại, ngày, giá. Nghe thấy tên → viết ngay chữ cái đầu, đánh vần xong mới điền."],
+const TYPES: { name: string; signal: string; steps: string[]; ok: string; trap: string }[] = [
+  {
+    name: "True / False / Not Given (Reading)",
+    signal: "Câu khẳng định về THÔNG TIN trong bài",
+    steps: [
+      "Gạch 3 thành phần của câu hỏi: chủ ngữ – động từ – tân ngữ. Khoanh 1 từ khoá riêng không thể paraphrase (số, năm, tên, thuật ngữ).",
+      "Scan từ khoá đó trong bài — nó chỉ nằm ở 1 đoạn, đừng đọc cả bài.",
+      "Đọc câu chứa từ khoá + 1 câu trước + 1 câu sau. Viết lại ý của bài bằng 3–4 từ của chính bạn.",
+      "So ý bài với ý câu hỏi: CÙNG ý → TRUE; NGƯỢC ý → FALSE; bài KHÔNG nói tới → NOT GIVEN.",
+      "Nếu phải suy luận 2 bước mới ra đáp án → gần như chắc chắn là NOT GIVEN.",
+    ],
+    ok: "Chỉ ra được đúng 1 câu trong bài làm bằng chứng cho TRUE/FALSE. Không chỉ ra được câu nào → NOT GIVEN.",
+    trap: "Câu hỏi có all / only / always / never / every mà bài không có → FALSE. Bài nói cùng chủ đề nhưng khác đối tượng hoặc khác thời gian → NOT GIVEN. Tuyệt đối không dùng kiến thức ngoài bài.",
+  },
+  {
+    name: "Yes / No / Not Given (Reading)",
+    signal: "Câu hỏi về QUAN ĐIỂM / Ý KIẾN của tác giả",
+    steps: [
+      "Xác định câu hỏi đang nói về ý kiến, không phải dữ kiện: tìm các từ như argue, claim, believe, should, it is clear that.",
+      "Tìm đoạn có từ khoá của câu hỏi, rồi tìm câu thể hiện thái độ của tác giả trong đoạn đó.",
+      "So thái độ: tác giả đồng ý → YES; phản đối → NO; không nêu thái độ → NOT GIVEN.",
+      "Cẩn thận với từ của người khác được tác giả trích dẫn: ý đó không phải ý tác giả.",
+    ],
+    ok: "Chỉ ra được câu thể hiện thái độ của tác giả (không phải câu nêu dữ kiện).",
+    trap: "Bài nêu sự thật nhưng tác giả không bình luận → NOT GIVEN. Câu trích dẫn của chuyên gia không đồng nghĩa tác giả đồng ý.",
+  },
+  {
+    name: "Matching Headings (Reading)",
+    signal: "Chọn tiêu đề cho từng đoạn",
+    steps: [
+      "Đọc danh sách headings trước, gạch từ khoá của mỗi heading (1–2 từ).",
+      "Với mỗi đoạn: đọc câu ĐẦU + câu CUỐI + câu đầu của đoạn sau (chỗ này chứa ý chính).",
+      "Tự viết 3–4 từ tóm ý đoạn bằng tiếng Việt/Anh của bạn, rồi tìm heading gần nghĩa nhất.",
+      "Làm trước những đoạn dễ (có từ khoá rõ), loại dần heading đã dùng — số heading luôn nhiều hơn số đoạn.",
+      "Đoạn nào còn 2 heading: chọn cái bao trùm cả đoạn, không chọn cái chỉ đúng 1 chi tiết.",
+    ],
+    ok: "Heading bạn chọn diễn đạt được ý của cả đoạn, không phải chỉ 1 câu trong đoạn.",
+    trap: "Heading nhắc lại y nguyên một từ trong đoạn thường là bẫy. Heading quá hẹp (chỉ nói 1 ví dụ) cũng là bẫy.",
+  },
+  {
+    name: "Matching Information / Features / Names (Reading)",
+    signal: "Tìm đoạn chứa thông tin X, hoặc ghép tên người với phát biểu",
+    steps: [
+      "Dạng này KHÔNG theo thứ tự câu hỏi → để làm SAU CÙNG, sau khi đã quen bài.",
+      "Mỗi câu chọn 1 mỏ neo riêng: số liệu, năm, tên riêng, thuật ngữ — mỏ neo càng lạ càng dễ scan.",
+      "Scan mỏ neo trong toàn bài (dùng ngón tay/chuột kéo theo dòng), đánh dấu đoạn tìm được.",
+      "Đọc câu quanh mỏ neo để xác nhận đúng ý câu hỏi, không chỉ đúng từ khoá.",
+      "Với dạng ghép tên: gạch tên trong bài trước, mỗi tên thường xuất hiện 1–3 lần.",
+    ],
+    ok: "Mỗi đáp án truy được về 1 đoạn cụ thể và câu chứng minh nằm trong đoạn đó.",
+    trap: "Một đoạn có thể dùng cho 2 câu — đừng loại đoạn chỉ vì đã dùng. Đề có thể cho dùng lại đáp án (NB You may use any letter more than once).",
+  },
+  {
+    name: "Multiple Choice (Reading)",
+    signal: "Chọn A/B/C/D, thường hỏi ý chính hoặc chi tiết",
+    steps: [
+      "Đọc CÂU HỎI trước, chưa đọc phương án; xác định câu hỏi hỏi cái gì (lý do? ý chính? chi tiết?).",
+      "Đọc 4 phương án, gạch đúng 1 điểm KHÁC nhau giữa chúng (đây là chỗ đề sẽ đánh lừa).",
+      "Tìm đoạn chứa nội dung câu hỏi, đọc cả câu và câu tiếp theo.",
+      "Loại phương án sai vì: (a) đúng nhưng không được bài nêu, (b) đúng một nửa, (c) quá tuyệt đối (all/only/never).",
+    ],
+    ok: "Phương án bạn chọn paraphrase được trong bài, và 3 phương án kia bị loại vì lý do rõ ràng.",
+    trap: "Phương án lặp lại y nguyên từ trong bài là bẫy. Phương án đúng thường dùng từ đồng nghĩa.",
+  },
+  {
+    name: "Sentence / Note / Table / Summary Completion (Reading)",
+    signal: "Điền từ vào chỗ trống, có giới hạn từ",
+    steps: [
+      "Đọc kỹ giới hạn từ: NO MORE THAN TWO WORDS (AND/OR A NUMBER) — viết quá là 0 điểm.",
+      "Đọc câu chứa chỗ trống, xác định chỗ trống cần loại từ gì (danh từ? số? động từ? tính từ?).",
+      "Dùng từ đứng trước/sau chỗ trống + từ khoá của cả câu để scan đúng đoạn.",
+      "Chép NGUYÊN VĂN từ trong bài — không chia lại động từ, không đổi số nhiều, không thêm mạo từ.",
+      "Đọc lại cả câu sau khi điền: có đúng ngữ pháp và đúng nghĩa không.",
+    ],
+    ok: "Câu sau khi điền đúng ngữ pháp, đúng nghĩa, và từ lấy nguyên văn từ bài.",
+    trap: "Tự nghĩ ra từ đồng nghĩa (bài ghi 'costly', bạn điền 'expensive') → sai. Đổi dạng từ (bài 'produce', bạn điền 'production') → sai.",
+  },
+  {
+    name: "Form / Note / Table Completion (Listening Part 1–2)",
+    signal: "Điền vào form/ghi chú, thường là tên, số, ngày, giá",
+    steps: [
+      "Trước khi nghe: đọc hết form, xác định mỗi chỗ trống cần gì (tên? số điện thoại? giá? ngày?).",
+      "Đoán trước: giá thì phải có £/$; ngày thì có tháng; tên thì sẽ được đánh vần.",
+      "Trong lúc nghe: viết ngay chữ cái đầu của tên, đánh vần xong mới viết đủ.",
+      "Nghe thấy 2 con số → lấy con số ĐÚNG sau khi người nói sửa (sorry, I mean / actually).",
+      "Sau khi nghe: kiểm tra giới hạn từ và chính tả từng chỗ trống.",
+    ],
+    ok: "Mỗi chỗ trống có 1 từ/cụm từ đúng chính tả, đúng số nhiều, đúng giới hạn từ.",
+    trap: "Bẫy 'miễn phí hay tính phí', 'giá gốc hay giá giảm'. Đánh vần sai 1 chữ cái là mất điểm cả câu.",
+  },
+  {
+    name: "Multiple Choice (Listening)",
+    signal: "Chọn A/B/C, thường ở Part 2–3",
+    steps: [
+      "Trước khi nghe: đọc câu hỏi + 3 phương án, gạch điểm khác nhau giữa chúng.",
+      "Nghe và bám theo câu hỏi: người nói sẽ nhắc lần lượt các phương án rồi LOẠI bớt.",
+      "Chỉ chốt đáp án khi nghe được câu khẳng định cuối cùng (but / actually / in the end).",
+      "Nếu lỡ mất 1 câu: bỏ luôn, đánh dấu, tập trung câu tiếp — nghe liền mạch quan trọng hơn.",
+    ],
+    ok: "Đáp án bạn chọn là điều người nói KHẲNG ĐỊNH, không phải điều bị phủ định giữa chừng.",
+    trap: "Phương án được nhắc đến đầu tiên gần như luôn sai (đó là ý bị bác bỏ). Từ 'but/however' đổi đáp án.",
+  },
+  {
+    name: "Map / Plan / Diagram Labelling (Listening Part 2)",
+    signal: "Chỉ vị trí trên bản đồ",
+    steps: [
+      "Trước khi nghe: xác định hướng trên hình (north ở trên? entrance ở đâu?), đọc tên các địa điểm đã in sẵn.",
+      "Xác định vị trí xuất phát của người nói (you are here / entrance / main gate).",
+      "Bám theo cụm chỉ đường: go past, turn left, at the end of, opposite, next to, behind, on your right.",
+      "Điền xong đọc lại: chỗ đó có đúng là 'bên trái lối vào' như bạn nghe không.",
+    ],
+    ok: "Vị trí bạn điền khớp với 1 cụm chỉ đường cụ thể trong bài nghe.",
+    trap: "left/right phụ thuộc hướng người nói đang đứng. 'Opposite' khác 'next to'; 'at the end of' khác 'on the corner'.",
+  },
+  {
+    name: "Matching (Listening Part 3–4)",
+    signal: "Ghép ý/người với phương án A–G",
+    steps: [
+      "Trước khi nghe: đọc phương án, gạch từ khoá; đoán chủ đề từng nhóm.",
+      "Nghe theo thứ tự câu hỏi (dạng này thường theo thứ tự) — mỗi câu ứng với 1 lượt nói.",
+      "Chú ý người nói đổi ý: 'I thought A, but actually B' → đáp án là B.",
+      "Phương án không dùng hết là bình thường — đừng cố dùng cho đủ.",
+    ],
+    ok: "Mỗi đáp án gắn với 1 câu khẳng định rõ ràng của người nói.",
+    trap: "Nhiều phương án nghe rất giống nhau (cùng chủ đề) — phải phân biệt bằng động từ/thái độ, không bằng danh từ.",
+  },
 ];
-
 const PARAPHRASE: [string, string][] = [
   ["increase", "rise / grow / climb / go up"],
   ["decrease", "fall / drop / decline / reduce"],
@@ -192,12 +300,21 @@ tr:nth-child(even) td{background:#fbfcfd}
 .words span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px}
 .words span b{color:var(--accent);font-weight:600}
 .words span i{color:var(--muted);font-style:normal;font-size:11.5px}
+.qtype{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 14px}
+.qtype h3{margin:0 0 2px;color:var(--accent2);font-size:1.02rem}
+.qtype ol{margin:8px 0;padding-left:20px}
+.qtype li{margin:5px 0}
+.ok,.trap{margin:8px 0 0;font-size:.92rem;padding:8px 12px;border-radius:8px}
+.ok{background:#eefaf3;border-left:3px solid #0e8f74}
+.trap{background:#fff7ed;border-left:3px solid #d97706}
 footer{border-top:1px solid var(--line);margin-top:36px;padding-top:16px;color:var(--muted);font-size:.82rem}
 `;
 
 const NAV = `<nav class="books">
   <a href="../index.html">Tất cả sách</a>
-  <a href="index.html" class="cur">Công thức 6.0</a>
+  <a href="index.html" class="cur">🧮 Công thức 6.0</a>
+  <a href="writing.html">✍️ Writing</a>
+  <a href="tu-vung-writing.html">📚 Từ vựng Writing</a>
   ${[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20].map((b) => `<a href="../cam-${b}.html">Cam ${b}</a>`).join("")}
 </nav>`;
 
@@ -207,8 +324,14 @@ const bandRows = BANDS.map(
 
 const stepItems = STEPS.map(([t, d]) => `<li><b>${esc(t)}</b> — ${esc(d)}</li>`).join("\n");
 
-const typeRows = TYPES.map(
-  ([name, signal, how]) => `<tr><td><strong>${esc(name)}</strong><br><span class="note">${esc(signal)}</span></td><td>${esc(how)}</td></tr>`
+const typeCards = TYPES.map(
+  (t) => `<div class="qtype">
+  <h3>${esc(t.name)}</h3>
+  <p class="note">Dấu hiệu nhận biết: ${esc(t.signal)}</p>
+  <ol>${t.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
+  <p class="ok">✅ Giải xong khi: ${esc(t.ok)}</p>
+  <p class="trap">⚠ Bẫy: ${esc(t.trap)}</p>
+</div>`
 ).join("\n");
 
 const paraRows = PARAPHRASE.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("\n");
@@ -253,11 +376,9 @@ ${stepItems}
 </ol>
 <div class="tip"><strong>Ngân sách thời gian Reading:</strong> Passage 1 – 15 phút, Passage 2 – 20 phút, Passage 3 – 20 phút, 5 phút chuyển đáp án. Câu nào quá 90 giây → đánh dấu, đi tiếp, quay lại sau. 6.0 không cần làm hết, cần đúng 23 câu.</div>
 
-<h2>3. Từng dạng câu — dấu hiệu &amp; cách xử lý nhanh</h2>
-<table>
-  <tr><th style="width:34%">Dạng</th><th>Cách tìm nhanh</th></tr>
-  ${typeRows}
-</table>
+<h2>3. Từng dạng câu — hướng giải từng bước</h2>
+<p>Mỗi dạng gồm: <strong>dấu hiệu nhận biết</strong> → <strong>các bước giải</strong> → <strong>tiêu chí “giải xong”</strong> → <strong>bẫy hay mất điểm</strong>. Làm đúng 4 bước của dạng là câu đó OK.</p>
+${typeCards}
 
 <h2>4. Bảng paraphrase phải thuộc (từ trong bài ↔ từ trong câu hỏi)</h2>
 <p>Đề không bao giờ dùng lại đúng từ. Nhìn thấy cột trái trong bài thì trong câu hỏi sẽ là cột phải — và ngược lại.</p>
@@ -288,6 +409,10 @@ ${checklist}
 </ul>
 
 <div class="tip"><strong>Cách dùng trang này:</strong> làm 1 test trong <a href="../index.html">bộ đáp án Cam 10–20</a> → chấm → mở lại mục 3 và mục 4 cho đúng dạng câu mình vừa sai. Sửa theo dạng câu hiệu quả hơn làm thêm 10 đề.</div>
+
+<h2>Trang liên quan</h2>
+<p>✍️ <a href="writing.html">Công thức chém đẹp Writing</a> — công thức từng đoạn, từng dạng đề Task 1 &amp; Task 2.<br>
+📚 <a href="tu-vung-writing.html">Từ vựng Writing</a> — linking words, trend language, collocation theo chủ đề (file riêng, không nằm trong trang công thức).</p>
 
 <footer>
   Trang phương pháp, không chứa đề hay đáp án. Đáp án tra tại <a href="../index.html">mục lục Cam 10–20</a>.<br>

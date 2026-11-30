@@ -419,7 +419,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;color:v
 `;
 
 const BOOKS_NAV = (cur: number | null) =>
-  `<nav class="books"><a href="index.html"${cur === null ? ' class="cur"' : ""}>Tất cả sách</a><a href="cong-thuc/index.html">🧮 Công thức 6.0</a>${BOOKS.map(
+  `<nav class="books"><a href="index.html"${cur === null ? ' class="cur"' : ""}>Tất cả sách</a><a href="cong-thuc/index.html">🧮 Công thức 6.0</a><a href="cong-thuc/writing.html">✍️ Writing</a><a href="cong-thuc/tu-vung-writing.html">📚 Từ vựng Writing</a>${BOOKS.map(
     (b) => `<a href="cam-${b}.html"${cur === b ? ' class="cur"' : ""}>Cam ${b}</a>`
   ).join("")}</nav>`;
 
@@ -603,11 +603,21 @@ const indexHtml =
 </div>
 
 <h2>Công thức &amp; cách làm</h2>
+<div class="cards">
 <a class="card" href="cong-thuc/index.html" style="border-color:#0e8f74;background:linear-gradient(180deg,#ffffff,#f2fbf7)">
   <h3>🧮 Công thức chém 6.0 — 0đ</h3>
-  <p>Cách xử lý từng dạng câu, bảng paraphrase phải thuộc, từ tín hiệu trong Listening,
-từ vựng đáp án hay lặp và bẫy chính tả. Không phải đề — là cách tìm đáp án nhanh.</p>
+  <p>Hướng giải từng bước cho 10 dạng câu Reading &amp; Listening, bảng paraphrase,
+từ tín hiệu, bẫy chính tả.</p>
 </a>
+<a class="card" href="cong-thuc/writing.html" style="border-color:#7b3fa0;background:linear-gradient(180deg,#ffffff,#f7f2fc)">
+  <h3>✍️ Writing — công thức</h3>
+  <p>Công thức 4 đoạn Task 1 &amp; Task 2, khung câu cho 5 dạng đề, biểu đồ, thư GT, phân bổ 60 phút.</p>
+</a>
+<a class="card" href="cong-thuc/tu-vung-writing.html" style="border-color:#0e8f74;background:linear-gradient(180deg,#ffffff,#f2fbf7)">
+  <h3>📚 Từ vựng Writing</h3>
+  <p>Linking words, ngôn ngữ mô tả số liệu, cụm câu Task 2, collocation 7 chủ đề, lỗi cần tránh.</p>
+</a>
+</div>
 
 <h2>Chọn một cuốn</h2>
 <div class="cards">
