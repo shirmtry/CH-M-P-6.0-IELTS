@@ -579,7 +579,7 @@ const html = `<!DOCTYPE html>
 <div class="legend">
 <b>Cách đọc:</b> mỗi object là một dạng bài. Nhấn vào để xổ ra <b>toàn bộ</b> lượt xuất hiện (không cắt bớt), sắp theo Cam → Test → Passage/Section.
 <b>GAP FILLING</b> gom notes / form / table / flow-chart / sentence / summary completion — đúng như cách gọi trong đề.
-Phân loại lấy từ nguyên văn hướng dẫn của đề (Reading: engnovate.com; Listening: simplyielts.com), đối chiếu với dạng đáp án; không có mục nào suy đoán.
+Phân loại lấy từ nguyên văn hướng dẫn của đề (Reading: engnovate.com; Listening: simplyielts.com), đối chiếu với dạng đáp án. Nhóm nào nguồn không in đủ hướng dẫn thì để nhãn <b>Gap filling</b> chung, không đoán bừa subtype.
 </div>
 
 ${skillSection("L")}
