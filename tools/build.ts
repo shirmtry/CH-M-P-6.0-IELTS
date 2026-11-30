@@ -419,7 +419,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;color:v
 `;
 
 const BOOKS_NAV = (cur: number | null) =>
-  `<nav class="books"><a href="index.html"${cur === null ? ' class="cur"' : ""}>Tất cả sách</a>${BOOKS.map(
+  `<nav class="books"><a href="index.html"${cur === null ? ' class="cur"' : ""}>Tất cả sách</a><a href="cong-thuc/index.html">🧮 Công thức 6.0</a>${BOOKS.map(
     (b) => `<a href="cam-${b}.html"${cur === b ? ' class="cur"' : ""}>Cam ${b}</a>`
   ).join("")}</nav>`;
 
@@ -601,6 +601,13 @@ const indexHtml =
   <div class="stat"><b>${totalRows}</b><span>đáp án</span></div>
   <div class="stat"><b>176</b><span>link transcript</span></div>
 </div>
+
+<h2>Công thức &amp; cách làm</h2>
+<a class="card" href="cong-thuc/index.html" style="border-color:#0e8f74;background:linear-gradient(180deg,#ffffff,#f2fbf7)">
+  <h3>🧮 Công thức chém 6.0 — 0đ</h3>
+  <p>Cách xử lý từng dạng câu, bảng paraphrase phải thuộc, từ tín hiệu trong Listening,
+từ vựng đáp án hay lặp và bẫy chính tả. Không phải đề — là cách tìm đáp án nhanh.</p>
+</a>
 
 <h2>Chọn một cuốn</h2>
 <div class="cards">
