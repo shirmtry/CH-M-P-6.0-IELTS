@@ -24,7 +24,9 @@ for (const e of entries) {
       for (const a of b.answers) {
         const v = a.ans.trim().toLowerCase().replace(/\s+/g, " ");
         if (!v || SKIP.has(v)) continue;
-        if (/^[a-h]$/.test(v) || /^[ivx]+$/.test(v) || /^[\d.,£$%/-]+$/.test(v)) continue;
+        /* bỏ đáp án dạng lựa chọn: "b", "b, d", "viii", số/ngày/giá */
+        if (/^[a-h](\s*[,/&]\s*[a-h])*$/.test(v)) continue;
+        if (/^[ivx]+$/.test(v) || /^[\d.,£$%/-]+$/.test(v)) continue;
         if (v.split(" ").length > 2) continue;
         const rec = freq.get(v) ?? { n: 0, skills: new Set<string>() };
         rec.n++;
