@@ -48,6 +48,7 @@ const NAV = (cur: string) => `<nav class="books">
   <a href="index.html"${cur === "ct" ? ' class="cur"' : ""}>🧮 Công thức 6.0</a>
   <a href="writing.html"${cur === "w" ? ' class="cur"' : ""}>✍️ Writing</a>
   <a href="tu-vung-writing.html"${cur === "v" ? ' class="cur"' : ""}>📚 Từ vựng Writing</a>
+  <a href="dang-bai.html">🧩 Dạng bài</a>
   ${[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20].map((b) => `<a href="../cam-${b}.html">Cam ${b}</a>`).join("")}
 </nav>`;
 

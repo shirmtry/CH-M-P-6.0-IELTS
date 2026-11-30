@@ -315,6 +315,7 @@ const NAV = `<nav class="books">
   <a href="index.html" class="cur">🧮 Công thức 6.0</a>
   <a href="writing.html">✍️ Writing</a>
   <a href="tu-vung-writing.html">📚 Từ vựng Writing</a>
+  <a href="dang-bai.html">🧩 Dạng bài</a>
   ${[10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20].map((b) => `<a href="../cam-${b}.html">Cam ${b}</a>`).join("")}
 </nav>`;
 

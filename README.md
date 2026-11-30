@@ -10,11 +10,13 @@
 | --- | --- |
 | `index.html` | Mục lục: 11 cuốn + số liệu tổng |
 | `cong-thuc/index.html` | **Công thức chém 6.0 (0đ)**: cách làm từng dạng câu, bảng paraphrase, từ tín hiệu Listening, từ vựng đáp án hay lặp, bẫy chính tả |
+| `cong-thuc/dang-bai.html` | **Phân loại dạng bài**: toàn bộ 44 test xếp theo 8 dạng (gap filling, T/F/NG, Y/N/NG, headings, matching, MCQ, short answer, labelling), bấm 1 dạng là ra hết đề kèm link đáp án + đề gốc + transcript |
 | `cam-10.html` … `cam-20.html` | Mỗi cuốn 1 trang: 4 test × (Reading + Listening) |
 | `VERIFY_REPORT.md` | Báo cáo tự kiểm tra + danh sách xung đột |
 | `data/keys.json` | Dữ liệu đã parse (44 test) |
 | `tools/build.ts` | Script cào – parse – đối chiếu – xuất HTML |
 | `tools/analyze.ts` | Sinh trang `cong-thuc/` (từ vựng đáp án đếm từ `data/keys.json`) |
+| `tools/dang-bai.ts` | Sinh `cong-thuc/dang-bai.html` + `data/types.json` từ hướng dẫn trong đề (engnovate.com / simplyielts.com) |
 
 Mỗi trang cuốn ~30 KB, mở offline bằng double-click là dùng được (CSS nhúng, không cần mạng).
 
@@ -50,6 +52,9 @@ Mỗi trang cuốn ~30 KB, mở offline bằng double-click là dùng được (
 cd cambridge-keys
 bun tools/build.ts          # dùng cache
 bun tools/build.ts --force  # tải lại 220 trang nguồn
+bun tools/analyze.ts        # cong-thuc/index.html
+bun tools/writing.ts        # cong-thuc/writing.html + tu-vung-writing.html
+bun tools/dang-bai.ts       # cong-thuc/dang-bai.html + data/types.json
 ```
 
 ## Giới hạn

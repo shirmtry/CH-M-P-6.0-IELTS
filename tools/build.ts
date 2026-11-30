@@ -419,7 +419,7 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;color:v
 `;
 
 const BOOKS_NAV = (cur: number | null) =>
-  `<nav class="books"><a href="index.html"${cur === null ? ' class="cur"' : ""}>Tất cả sách</a><a href="cong-thuc/index.html">🧮 Công thức 6.0</a><a href="cong-thuc/writing.html">✍️ Writing</a><a href="cong-thuc/tu-vung-writing.html">📚 Từ vựng Writing</a>${BOOKS.map(
+  `<nav class="books"><a href="index.html"${cur === null ? ' class="cur"' : ""}>Tất cả sách</a><a href="cong-thuc/index.html">🧮 Công thức 6.0</a><a href="cong-thuc/writing.html">✍️ Writing</a><a href="cong-thuc/tu-vung-writing.html">📚 Từ vựng Writing</a><a href="cong-thuc/dang-bai.html">🧩 Dạng bài</a>${BOOKS.map(
     (b) => `<a href="cam-${b}.html"${cur === b ? ' class="cur"' : ""}>Cam ${b}</a>`
   ).join("")}</nav>`;
 
@@ -492,7 +492,7 @@ function renderTest(b: number, e: TestEntry): string {
       const title = p.title && p.title.trim() ? p.title.trim() : "Không xác định";
       if (title === "Không xác định") problems.push(`Cam ${b} Test ${e.test} — Passage ${p.n}: thiếu tiêu đề`);
       const tnote = TITLE_FIX_NOTE[`${b}-${e.test}-${p.n}`] ? ` · ${TITLE_FIX_NOTE[`${b}-${e.test}-${p.n}`]}` : "";
-      return `<p class="passage-title">Passage ${p.n}: ${esc(title)} <span class="note">(Q${p.qFrom}–${p.qTo}${esc(tnote)})</span></p>
+      return `<p class="passage-title" id="cam${b}-t${e.test}-r${p.n}">Passage ${p.n}: ${esc(title)} <span class="note">(Q${p.qFrom}–${p.qTo}${esc(tnote)})</span></p>
 ${answerTable(p.answers, e.inline, "R", key)}`;
     })
     .join("\n");
@@ -510,7 +510,7 @@ ${answerTable(p.answers, e.inline, "R", key)}`;
         link = `<p class="note">Transcript: Chưa tìm thấy link công khai</p>`;
         problems.push(`Cam ${b} Test ${e.test} — Section ${s.n}: thiếu link transcript`);
       }
-      return `<p class="passage-title">Section ${s.n} <span class="note">(Q${s.qFrom}–${s.qTo})</span></p>
+      return `<p class="passage-title" id="cam${b}-t${e.test}-l${s.n}">Section ${s.n} <span class="note">(Q${s.qFrom}–${s.qTo})</span></p>
 ${answerTable(s.answers, e.inline, "L", key)}
 ${link}`;
     })
@@ -616,6 +616,10 @@ từ tín hiệu, bẫy chính tả.</p>
 <a class="card" href="cong-thuc/tu-vung-writing.html" style="border-color:#0e8f74;background:linear-gradient(180deg,#ffffff,#f2fbf7)">
   <h3>📚 Từ vựng Writing</h3>
   <p>Linking words, ngôn ngữ mô tả số liệu, cụm câu Task 2, collocation 7 chủ đề, lỗi cần tránh.</p>
+</a>
+<a class="card" href="cong-thuc/dang-bai.html" style="border-color:#b9770e;background:linear-gradient(180deg,#ffffff,#fdf7ee)">
+  <h3>🧩 Dạng bài Listening &amp; Reading</h3>
+  <p>Toàn bộ 44 test phân theo dạng câu: bấm một dạng là ra hết đề kèm link đáp án, đề gốc, transcript.</p>
 </a>
 </div>
 
