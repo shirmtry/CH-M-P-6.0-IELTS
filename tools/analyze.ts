@@ -36,9 +36,9 @@ for (const e of entries) {
 }
 
 const topWords = [...freq.entries()]
-  .filter(([, r]) => r.n >= 5)
+  .filter(([, r]) => r.n >= 4)
   .sort((a, b) => b[1].n - a[1].n || a[0].localeCompare(b[0]))
-  .slice(0, 48);
+  .slice(0, 60);
 
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -268,7 +268,7 @@ ${stepItems}
 </div>
 
 <h2>5. Từ vựng đáp án hay lặp lại</h2>
-<p>Đếm trực tiếp từ <strong>3.520 đáp án</strong> của Cambridge 10–20: những từ dưới đây xuất hiện từ 5 lần trở lên trong phần điền từ. Học chính tả nhóm này là ăn điểm chắc nhất ở dạng completion.</p>
+<p>Đếm trực tiếp từ <strong>3.520 đáp án</strong> của Cambridge 10–20: những từ dưới đây xuất hiện từ 4 lần trở lên trong phần điền từ. Học chính tả nhóm này là ăn điểm chắc nhất ở dạng completion.</p>
 <div class="words">
 ${wordChips}
 </div>
