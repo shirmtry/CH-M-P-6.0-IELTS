@@ -1,63 +1,58 @@
 # CHÉM ĐẸP 6.0 IELTS — Cambridge IELTS 10–20 Answer Keys
 
-Bộ **đáp án Reading & Listening** của Cambridge IELTS **10 → 20**, mỗi cuốn 4 test, xuất ra **một file HTML duy nhất** mở được bằng mọi trình duyệt.
+Đáp án **Reading & Listening** của Cambridge IELTS 10 → 20, **tách riêng từng cuốn**, kèm trang mục lục.
 
-## File chính
+**Xem online:** https://shirmtry.github.io/CH-M-P-6.0-IELTS/
 
-`cambridge-ielts-10-20-reading-listening-keys.html` — mở trực tiếp (double-click) là dùng được, không cần server, không cần mạng.
+## Cấu trúc
+
+| File | Nội dung |
+| --- | --- |
+| `index.html` | Mục lục: 11 cuốn + số liệu tổng |
+| `cam-10.html` … `cam-20.html` | Mỗi cuốn 1 trang: 4 test × (Reading + Listening) |
+| `VERIFY_REPORT.md` | Báo cáo tự kiểm tra + danh sách xung đột |
+| `data/keys.json` | Dữ liệu đã parse (44 test) |
+| `tools/build.ts` | Script cào – parse – đối chiếu – xuất HTML |
+
+Mỗi trang cuốn ~30 KB, mở offline bằng double-click là dùng được (CSS nhúng, không cần mạng).
 
 ## Nội dung
 
 | Hạng mục | Số lượng |
 | --- | --- |
-| Sách | 11 (Cam 10 → Cam 20) |
-| Full test | 44 (11 cuốn × 4 test) |
-| Reading passage (có tiêu đề) | 132 |
+| Cuốn | 11 (Cam 10 → 20) |
+| Full test | 44 (11 × 4) |
+| Reading passage có tiêu đề | 132 |
 | Listening section | 176 |
-| Đáp án | **3.520** (44 × 40 Reading + 44 × 40 Listening) |
+| Đáp án | **3.520** (44 × 40 + 44 × 40) |
 | Link transcript | 176 (4 section × 44 test) |
 
-- Mỗi test có 2 khối: **Reading** (3 passage, mỗi passage có tiêu đề + bảng đáp án) và **Listening** (4 section + link transcript riêng từng section).
-- Đáp án nhiều cách viết được chấp nhận hiển thị ngay trong ô, ví dụ `beach (cũng được chấp nhận: beaches)`.
-- Reading ở đây là bản **Academic**; đề Listening dùng chung cho Academic và General Training.
-- Có mục lục anchor (Cam 10 → Cam 20) và responsive cơ bản.
+- Reading: 3 passage, mỗi passage có tiêu đề + bảng đáp án riêng.
+- Listening: 4 section, mỗi section có bảng đáp án + link transcript riêng.
+- Đáp án nhiều cách viết được chấp nhận hiển thị ngay trong ô: `beach (cũng được chấp nhận: beaches)`.
 
-## Nguồn dữ liệu
+## Nguồn
 
 | Vai trò | Nguồn |
 | --- | --- |
-| Đáp án gốc | [mocktest.live/vi/answers](https://mocktest.live/vi/answers) — đáp án công bố, đúng tệp site dùng để chấm bài |
-| Đối chiếu chéo | [simplyielts.com](https://simplyielts.com) — bảng đáp án + tiêu đề passage |
-| Transcript | [engnovate.com](https://engnovate.com/ielts-listening-tests) — mỗi trang test có transcript đầy đủ 4 phần |
+| Đáp án gốc | [mocktest.live/vi/answers](https://mocktest.live/vi/answers) |
+| Đối chiếu chéo | [simplyielts.com](https://simplyielts.com) |
+| Transcript | [engnovate.com](https://engnovate.com/ielts-listening-tests) |
 | Phân xử xung đột | ieltsextremes.com, ieltsbeacon.com |
 
-Mỗi đáp án được so khớp giữa **2 nguồn** (mocktest.live và simplyielts.com). Kết quả: **3.518/3.520 câu khớp hoàn toàn**, 2 câu lệch (Cam 18 Test 4 — Q19, Q20) đã được phân xử bằng nguồn thứ 3 và ghi chú ngay trong ô đáp án.
+**3.518/3.520 câu khớp** giữa hai nguồn. 2 câu lệch duy nhất: Cam 18 Test 4 Q19, Q20 — giữ `A` và `E` (nguồn thứ ba xác nhận), ghi chú ngay trong ô đáp án.
 
-## Cấu trúc repo
-
-```
-cambridge-ielts-10-20-reading-listening-keys.html   # thành phẩm
-VERIFY_REPORT.md                                    # báo cáo tự kiểm tra (checklist + xung đột)
-data/keys.json                                       # dữ liệu đã parse (44 test)
-tools/build.ts                                       # scraper + parser + generator
-cache/                                               # HTML gốc tải về (không commit)
-```
-
-## Tự build lại
-
-Cần [Bun](https://bun.sh) (hoặc Node 20+ với `tsx`).
+## Build lại
 
 ```bash
 cd cambridge-keys
-bun tools/build.ts          # dùng cache nếu có
-bun tools/build.ts --force  # tải lại toàn bộ 220 trang nguồn
+bun tools/build.ts          # dùng cache
+bun tools/build.ts --force  # tải lại 220 trang nguồn
 ```
 
-Script sẽ: tải 220 trang (88 mocktest + 88 simplyielts + 44 engnovate) → parse → đối chiếu → xuất HTML → xuất `VERIFY_REPORT.md` kèm checklist đo trực tiếp trên file HTML.
+## Giới hạn
 
-## Giới hạn đã biết
-
-- Không có file audio; link transcript trỏ tới trang engnovate tương ứng (trang đó chứa transcript của cả 4 section).
-- Cam 14 Test 4 Passage 3 in trong sách **không có tiêu đề**; file dùng headline của bài đọc ("How Bad Is Ocean Garbage, Really?") và ghi chú rõ tại chỗ.
-- Đáp án Reading General Training không nằm trong phạm vi này.
-- Đáp án là tài liệu của Cambridge; repo này tập hợp lại để tra cứu khi tự chấm bài.
+- Không có file audio; link transcript trỏ tới trang engnovate của test đó (chứa transcript cả 4 phần).
+- Cam 14 Test 4 Passage 3 in trong sách không có tiêu đề → dùng headline bài đọc, có ghi chú.
+- Reading là bản Academic; Listening dùng chung Academic + General Training.
+- Đáp án là tài liệu của Cambridge; repo tập hợp lại để tra khi tự chấm bài.
